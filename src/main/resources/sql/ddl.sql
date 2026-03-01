@@ -24,3 +24,7 @@ user_type_id INT NOT NULL UNIQUE,
 CONSTRAINT fk_user_type_id FOREIGN KEY (user_type_id)
     REFERENCES user_types(user_type_id)
 );
+
+docker run --name mysql-container -e MYSQL_ROOT_PASSWORD=root123 -e MYSQL_DATABASE=mydb -p 3307:3306 -d mysql:latest
+docker exec -it mysql-container mysql -u root -p
+docker start mysql-container
